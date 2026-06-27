@@ -1,0 +1,22 @@
+base: debian-slim
+packages:
+  apt:
+    - bash
+    - curl
+    - ca-certificates
+    - nodejs
+    - npm
+    - python3
+    - python3-pip
+    - p7zip-full
+    - unrar-free
+    - unar
+    - imagemagick
+    - ffmpeg
+features:
+  node: true
+  python: true
+  archive: true
+  image: true
+  media: true
+

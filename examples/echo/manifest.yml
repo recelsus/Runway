@@ -1,0 +1,24 @@
+name: echo-example
+watch:
+  path: import
+  patterns:
+    - "*.txt"
+  ignore:
+    - "*.bak"
+    - "*.tmp"
+command:
+  run: "sh"
+  args:
+    - "-c"
+    - "mkdir -p export && cp \"$1\" \"export/$(basename \"$1\")\""
+    - "sh"
+    - "{input}"
+after:
+  move_input_to: "{input}.bak"
+requirements:
+  commands:
+    - sh
+lock:
+  mode: file
+  stale_after: 1h
+concurrency: 1
