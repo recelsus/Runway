@@ -1,0 +1,13 @@
+services:
+  runway:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      network: host
+    image: runway:local
+    container_name: runway
+    network_mode: host
+    environment:
+      RUNWAY_DATA_DIR: /data
+    volumes:
+      - ../data:/data

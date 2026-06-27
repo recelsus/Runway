@@ -12,11 +12,9 @@ packages:
     - unrar-free
     - unar
     - imagemagick
-    - ffmpeg
 features:
   node: true
   python: true
   archive: true
   image: true
-  media: true
-
+  media: false

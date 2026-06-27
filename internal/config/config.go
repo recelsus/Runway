@@ -9,6 +9,9 @@ import (
 )
 
 const (
+	CommandRun        = "run"
+	CommandInitSample = "init-sample"
+
 	defaultDataDir      = "/data"
 	defaultManifestName = "manifest.yml"
 	defaultScanInterval = 2 * time.Second
@@ -17,6 +20,7 @@ const (
 
 type Config struct {
 	Version      string
+	Command      string
 	DataDir      string
 	ManifestName string
 	ScanInterval time.Duration
@@ -29,11 +33,16 @@ type Config struct {
 func Load(version string, args []string) (Config, error) {
 	cfg := Config{
 		Version:      version,
+		Command:      CommandRun,
 		DataDir:      getenv("RUNWAY_DATA_DIR", defaultDataDir),
 		ManifestName: getenv("RUNWAY_MANIFEST_NAME", defaultManifestName),
 		ScanInterval: durationFromEnv("RUNWAY_SCAN_INTERVAL", defaultScanInterval),
 		StableDelay:  durationFromEnv("RUNWAY_STABLE_DELAY", defaultStableDelay),
 		LogLevel:     getenv("RUNWAY_LOG_LEVEL", "info"),
+	}
+	if len(args) > 0 && args[0] == CommandInitSample {
+		cfg.Command = CommandInitSample
+		args = args[1:]
 	}
 
 	fs := flag.NewFlagSet("runway", flag.ContinueOnError)

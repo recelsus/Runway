@@ -11,6 +11,7 @@ import (
 
 	"runway/internal/config"
 	"runway/internal/logging"
+	"runway/internal/sample"
 	"runway/internal/watcher"
 )
 
@@ -30,8 +31,20 @@ func run() error {
 	}
 
 	logger := logging.New(cfg.LogLevel)
-	logger.Info("starting runway", slog.String("version", cfg.Version), slog.String("data_dir", cfg.DataDir))
+	if cfg.Command == config.CommandInitSample {
+		result, err := sample.Create(cfg.DataDir)
+		if err != nil {
+			return err
+		}
+		if result.Created {
+			logger.Info("sample template created", slog.String("path", result.Path))
+		} else {
+			logger.Info("sample template already exists", slog.String("path", result.Path))
+		}
+		return nil
+	}
 
+	logger.Info("starting runway", slog.String("version", cfg.Version), slog.String("data_dir", cfg.DataDir))
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
